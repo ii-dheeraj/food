@@ -8,6 +8,7 @@ import FoodMenu from "./components/FoodMenu";
 import CartPopup from "./components/CartPopup";
 import Login from "./components/Login";
 import Signup from "./components/Signup";
+import Checkout from "./components/Checkout";
 import "./App.css";
 
 function App() {
@@ -35,6 +36,7 @@ function App() {
             />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
+            <Route path="/checkout" element={<Checkout />} />
           </Routes>
         </div>
       </Router>

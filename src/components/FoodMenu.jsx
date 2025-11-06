@@ -40,6 +40,8 @@ const FoodMenu = () => {
   const { addToCart } = useCart();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [addingItemId, setAddingItemId] = useState(null);
+  const [successItemId, setSuccessItemId] = useState(null);
 
   const filteredItems = foodItems.filter(item => {
     const matchesSearch = item.name.toLowerCase().includes(searchTerm.toLowerCase());
@@ -47,17 +49,35 @@ const FoodMenu = () => {
     return matchesSearch && matchesCategory;
   });
 
+  const handleAddToCart = (item) => {
+    setAddingItemId(item.id);
+    
+    // Simulate a brief loading state
+    setTimeout(() => {
+      addToCart(item);
+      setAddingItemId(null);
+      setSuccessItemId(item.id);
+      
+      // Reset success state after animation
+      setTimeout(() => {
+        setSuccessItemId(null);
+      }, 600);
+    }, 300);
+  };
+
   return (
     <div className="food-section">
       <h2 className="section-title">Our Menu</h2>
 
-      <input
-        type="text"
-        className="search-bar"
-        placeholder="Search food..."
-        value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
-      />
+      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '24px' }}>
+        <input
+          type="text"
+          className="search-bar"
+          placeholder="Search food..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
+      </div>
 
       <div className="category-buttons">
         {['All', 'Breakfast', 'Lunch', 'Dinner', 'Snacks', 'Drinks', 'Dessert'].map(cat => (
@@ -81,7 +101,16 @@ const FoodMenu = () => {
               <h3>{item.name}</h3>
               <p className="price">{item.price}</p>
               <p>Delicious and freshly prepared</p>
-              <button onClick={() => addToCart(item)}>Add to Cart</button>
+              <button
+                onClick={() => handleAddToCart(item)}
+                className={`${addingItemId === item.id ? 'adding' : ''} ${successItemId === item.id ? 'success' : ''}`}
+                disabled={addingItemId === item.id}
+              >
+                <span className="add-to-cart-icon">
+                  {addingItemId === item.id ? '⏳' : successItemId === item.id ? '✓' : '🛒'}
+                </span>
+                {addingItemId === item.id ? 'Adding...' : successItemId === item.id ? 'Added!' : 'Add to Cart'}
+              </button>
             </div>
           ))}
         </div>
